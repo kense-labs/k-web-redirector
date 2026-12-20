@@ -1,6 +1,6 @@
 namespace web_redirector;
 import std;
-import .internal.core;
+import .internal.web_redirector_core;
 
 struct RedirectResult {
     ok:             bool = false,
@@ -28,10 +28,10 @@ fn resolve_short(
     max_hits:   i64,
     loc_out:    u8[>..]&,
 ) -> RedirectResult {
-    if !core::valid_code(code) {
+    if !web_redirector_core::valid_code(code) {
         return RedirectResult { ok: false, rc: 1, .. };
     }
-    if !core::safe_target(target_url) {
+    if !web_redirector_core::safe_target(target_url) {
         return RedirectResult { ok: false, rc: 2, .. };
     }
     if now_sec >= exp_sec {

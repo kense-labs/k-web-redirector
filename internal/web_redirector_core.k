@@ -1,4 +1,4 @@
-namespace core;
+namespace web_redirector_core;
 import std;
 
 fn valid_code(code: const u8[:]) -> bool {
