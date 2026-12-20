@@ -25,5 +25,13 @@ fn main() {
     // 03: isolated replay
     let r3 = web_redirector::resolve_short("xyz", "https://kense.dev", false, 199, 200, 4, 5, loc);
     assert(r3.ok && r3.remaining_hits == 0);
+    // diagnostic coverage
+    assert(web_redirector::redirector_diagnostic(0) == "ok");
+    assert(web_redirector::redirector_diagnostic(1) == "invalid_short_code");
+    assert(web_redirector::redirector_diagnostic(2) == "unsafe_redirect_target");
+    assert(web_redirector::redirector_diagnostic(3) == "short_link_expired");
+    assert(web_redirector::redirector_diagnostic(4) == "short_link_quota_exhausted");
+    assert(web_redirector::redirector_diagnostic(99) == "unknown_redirector_error");
+    assert(web_redirector::redirector_diagnostic(-1) == "unknown_redirector_error");
     print("E2E OK");
 }
