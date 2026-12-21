@@ -9,7 +9,7 @@ struct RedirectResult {
     remaining_hits: i64  = 0,
 }
 
-fn redirector_diagnostic(rc: i64) -> const u8[:] {
+inline fn redirector_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_short_code"; }
     if rc == 2 { return "unsafe_redirect_target"; }
@@ -18,7 +18,7 @@ fn redirector_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_redirector_error";
 }
 
-fn resolve_short(
+inline fn resolve_short(
     code:       const u8[:],
     target_url: const u8[:],
     permanent:  bool,
